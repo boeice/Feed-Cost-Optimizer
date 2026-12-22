@@ -33,6 +33,17 @@ INGREDIENTS = [
     ("wheat", "Bran", "X3")
 ]
 
+# Default problem (our project)
+DEFAULT_PRICES = (17.285, 29.647, 16.092)
+DEFAULT_TOTAL = 1000
+
+DEFAULT_LIMITS = (
+    (0.407, 0.085, ">=", 32),
+    (0.407, 0.085, "<=", 52),
+    (0.3, 2.5, "<=", 1500),
+    (0, 1, "<=", 250)
+)
+
 
 def load(name):
     for folder in (BASE / "assets", BASE):
@@ -111,6 +122,7 @@ class App(ctk.CTk):
 
         self.build_home()
         self.build_inputs()
+        self.example()
         self.build_results()
 
         self.canvas.bind("<Configure>", self.schedule)
@@ -473,23 +485,17 @@ class App(ctk.CTk):
 
         for e, value in zip(
             self.prices + [self.total],
-            (14, 30, 10, 100)
+            DEFAULT_PRICES + (DEFAULT_TOTAL,)
         ):
             e.insert(0, str(value))
 
         for row in self.rows[:]:
             self.remove_row(row)
 
-        for values in (
-            (1, 0, ">=", 15),
-            (0, 1, "<=", 30),
-            (1, 1, ">=", 50)
-        ):
+        for values in DEFAULT_LIMITS:
             self.add_row(values)
 
-        self.say(
-            "These are sample numbers only. Swap in your own, or press Solve."
-        )
+        self.say("Our cattle feed problem is loaded. Press Solve!")
 
     def say(self, text, color=DARK):
         self.speech.configure(text=text, text_color=color)
