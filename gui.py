@@ -122,7 +122,6 @@ class App(ctk.CTk):
 
         self.build_home()
         self.build_inputs()
-        self.example()
         self.build_results()
 
         self.canvas.bind("<Configure>", self.schedule)
